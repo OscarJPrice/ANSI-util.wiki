@@ -56,6 +56,9 @@ int main() {
 }
 ```
 
+<img src="https://github.com/OscarJPrice/ANSI-util/blob/4a351e91b53286ab45fb1f782c25d59d69d58efa/complex2_example.gif" alt="Spinning teal wheel" width=100 height=100 loop=infinite/>
+
+
 ## Key Components
 
 1. **Preprocessor Directives and Includes**:
