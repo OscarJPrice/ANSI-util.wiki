@@ -42,7 +42,7 @@ The `ANSI_NORMAL` macro is used to reset the text formatting to the terminal's d
 
 ### Combining Colors with Text Styles
 
-You can combine these color macros with text style macros (if defined in `ansi.h`) to further enhance your terminal output. For example, combining a color change with a bold style:
+You can combine these color macros with text style macros (defined in `ansi.h`) to further enhance your terminal output. For example, combining a color change with a bold style:
 
 ```c
 printf(RED_FG BOLD "Bold red text" ANSI_NORMAL);
