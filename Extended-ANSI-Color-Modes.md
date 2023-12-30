@@ -1,4 +1,3 @@
-## Extended Color Modes for ANSI
 ### Introduction
 Most terminal applications support colors beyond the basic 16 colors. This header file provides macros for using 256 color values and 24-bit color values in terminal applications.
 
