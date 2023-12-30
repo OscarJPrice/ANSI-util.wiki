@@ -18,7 +18,7 @@ Here's a quick reference to the standard color macros:
   - `CYAN_FG`
   - `WHITE_FG`
   - `GREY_FG`
-  - `BRIGHT_RED_FG`
+  - `RED_FG_BRIGHT`
   - ... (and so on for each color)
 
 - Background Colors:
