@@ -22,7 +22,7 @@ printf("%s", ANSI_256_FG(32)); // Sets the foreground color to color code 32
 printf("%s", ANSI_256_BG(45)); // Sets the background color to color code 45
 ```
 
-<img src="https://github.com/OscarJPrice/ANSI-util/blob/7f597f4b546c7d55ac7dc6903f33db68bb04b875/complex2_example.gif" alt="Spinning teal wheel" width=100, height=100>
+<img src="https://github.com/OscarJPrice/ANSI-util/blob/7f597f4b546c7d55ac7dc6903f33db68bb04b875/complex2_example.gif" alt="Spinning teal wheel" width=100 height=100 loop=infinite/>
 
 ---
 
