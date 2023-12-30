@@ -1,61 +1,93 @@
-### Color Formatting in `ansi.h`
+## GitHub Wiki Page Structure for `EXTEND_ANSI_COLORS_256` and `EXTEND_ANSI_COLORS_24bit`
 
-#### Introduction
+### Introduction
+Most terminal applications support colors beyond the basic 16 colors. This header file provides macros for using 256 color values and 24-bit color values in terminal applications.
 
-This page focuses on the use of color formatting in terminal applications using the `ansi.h` header file. The `ansi.h` provides a convenient way to implement color formatting in your text output. This guide will cover the basics of using predefined color macros for standard ANSI colors, excluding the more complex 255 color and 24-bit color modes.
+---
 
-#### Standard Color Macros
+### EXTEND_ANSI_COLORS_256
 
-`ansi.h` includes macros for the standard set of 16 ANSI colors, divided into foreground and background color settings. These colors include black, red, green, yellow, blue, magenta, cyan, and white, with both regular and bright variations.
+#### Overview
+The `EXTEND_ANSI_COLORS_256` section in the `ansi.h` file provides macros for using 256 color values in the terminal.
 
-Here's a quick reference to the standard color macros:
+#### Macros
+- `ANSI_256_FG(n):` Sets the foreground color using one of the 256 available colors. 
+  - **Usage:** `ANSI_256_FG(color_code)`
+  - `color_code` is an integer between 0 and 255 representing the color.
+- `ANSI_256_BG(n):` Sets the background color using one of the 256 available colors. 
+  - **Usage:** `ANSI_256_BG(color_code)`
+  - `color_code` is an integer between 0 and 255 representing the color.
 
-- Foreground Colors:
-  - `BLACK_FG`
-  - `RED_FG`
-  - `GREEN_FG`
-  - `YELLOW_FG`
-  - `BLUE_FG`
-  - `MAGENTA_FG`
-  - `CYAN_FG`
-  - `WHITE_FG`
-  - `GREY_FG`
-  - `BRIGHT_RED_FG`
-  - ... (and so on for each color)
-
-- Background Colors:
-  - `BLACK_BG`
-  - `RED_BG`
-  - `GREEN_BG`
-  - ... (and similarly for other colors)
-
-#### Using Color Macros
-
-To apply these color macros, simply include the `ansi.h` header in your C/C++ program and use the macros in your `printf` or other output statements. For example:
-
+#### Example
 ```c
+printf("%s", ANSI_256_FG(32)); // Sets the foreground color to color code 32
+printf("%s", ANSI_256_BG(45)); // Sets the background color to color code 45
+```
+
+---
+
+### ANSI_COLORS_24bit
+
+#### Overview
+The `ANSI_COLORS_24bit` section provides macros for using 16 million colors (24-bit color) in the terminal.
+
+#### Macros
+- `ANSI_24bit_FG(r, g, b):` Sets the foreground color using 24-bit color values.
+  - **Usage:** `ANSI_24bit_FG(red, green, blue)`
+  - `red`, `green`, `blue` are integers between 0 and 255 representing the color components.
+- `ANSI_24bit_BG(r, g, b):` Sets the background color using 24-bit color values.
+  - **Usage:** `ANSI_24bit_BG(red, green, blue)`
+  - `red`, `green`, `blue` are integers between 0 and 255 representing the color components.
+
+#### Example
+```c
+printf("%s", ANSI_24bit_FG(255, 0, 0)); // Sets the foreground color to bright red
+printf("%s", ANSI_24bit_BG(0, 255, 0)); // Sets the background color to bright green
+```
+
+---
+
+### How to Enable
+These macros are disabled by default, as they are not supported by all terminal applications. To enable these macros, before you `#include` the `ansi.h` file, `#define` the `EXTEND_ANSI_COLORS_256` or `EXTEND_ANSI_COLORS_24bit` macro. For example, to enable both the 256 color macros and the 24bit color macros, you can use the following code:
+```c
+#define EXTEND_ANSI_COLORS_256
+#define EXTEND_ANSI_COLORS_24bit
 #include "ansi.h"
+```
+This will enable the 256 color and the 24bit color macros. 
 
-printf(RED_FG "This text is red." ANSI_NORMAL);
-printf(BLUE_BG YELLOW_FG "Yellow text on a blue background." ANSI_NORMAL);
+---
+
+### Language Specific Notes
+#### C
+As C lacks the `std::string`, the `ANSI_24bit_FG` and `ANSI_24bit_BG` macros cannot use dynamic integers in the interst of not causing a memory leak. Instead, you must may integers literals. For example, the following code will not work:
+```c   
+...
+int red = 255, green = 0, blue = 0;
+printf("%s", ANSI_24bit_FG(red, green, blue)); // This will not work
+...
+```
+Instead, you may use integer literals as follows:
+```c   
+...
+printf("%s", ANSI_24bit_FG(255, 0, 0)); // This will work
+...
 ```
 
-The `ANSI_NORMAL` macro is used to reset the text formatting to the terminal's default settings.
-
-#### Combining Colors with Text Styles
-
-You can combine these color macros with text style macros (if defined in `ansi.h`) to further enhance your terminal output. For example, combining a color change with a bold style:
-
-```c
-printf(RED_FG BOLD "Bold red text" ANSI_NORMAL);
+#### C++
+As C++ supports the `std::string`, the `ANSI_24bit_FG` and `ANSI_24bit_BG` macros can use dynamic integers. For example, the following code will work:
+```c++
+...
+int red = 255, green = 0, blue = 0;
+printf("%s", ANSI_24bit_FG(red, green, blue)); // This will work
 ```
-
-#### Notes and Best Practices
-
-- Remember to reset the formatting to normal after applying any styles or colors to avoid unintended formatting in subsequent text output.
-- The appearance of these colors might slightly vary depending on the terminal emulator and its settings.
-- These macros are designed for simplicity and ease of use. For more complex color requirements, such as 255 color mode or 24-bit color, you will need to use a more involved approach, covered [[here|255 and 24bit Color Modes]].
-
-#### Conclusion
-
-Using `ansi.h` for color formatting in terminal applications allows for more readable and visually appealing text output. By understanding and utilizing the provided color macros, you can easily enhance the user interface of your console applications.
+As the C implementation is faster, you may `#define` the `FORCE_IN_PLACE` macro to force the implementation to be compile-time evaluated. For example, the following code will force the contents of the macro to be compile-time evaluated, and will not work:
+```c++
+#define FORCE_IN_PLACE
+#define EXTEND_ANSI_COLORS_24bit
+#include "ansi.h"
+int main() {
+    int red = 255, green = 0, blue = 0;
+    printf("%s", ANSI_24bit_FG(red, green, blue)); // This will not work
+}
+```
