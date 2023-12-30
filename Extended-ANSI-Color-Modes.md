@@ -22,8 +22,6 @@ printf("%s", ANSI_256_FG(32)); // Sets the foreground color to color code 32
 printf("%s", ANSI_256_BG(45)); // Sets the background color to color code 45
 ```
 
-<img src="https://github.com/OscarJPrice/ANSI-util/blob/4a351e91b53286ab45fb1f782c25d59d69d58efa/complex2_example.gif" alt="Spinning teal wheel" width=100 height=100 loop=infinite/>
-
 ---
 
 ### ANSI_COLORS_24bit
