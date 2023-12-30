@@ -32,7 +32,7 @@ int main() {
         BOLD COLOR_256_FG(115) "%", 
         BOLD COLOR_256_FG(115) "@",
         COLOR_256_BG(115) " ",
-        BRIGHT_WHITE_BG " "
+        WHITE_BG_BRIGHT " "
     };
 
     // Infinite loop to create an animation
