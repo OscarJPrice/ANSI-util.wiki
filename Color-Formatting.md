@@ -54,7 +54,7 @@ printf(RED_FG BOLD "Bold red text" ANSI_NORMAL);
 
 - Remember to reset the formatting to normal after applying any styles or colors to avoid unintended formatting in subsequent text output.
 - The appearance of these colors might slightly vary depending on the terminal emulator and its settings.
-- These macros are designed for simplicity and ease of use. For more complex color requirements, such as 255 color mode or 24-bit color, you will need to use custom ANSI escape sequences, not covered in this guide.
+- These macros are designed for simplicity and ease of use. For more complex color requirements, such as 255 color mode or 24-bit color, you will need to use a more involved approach, covered [[here|255 and 24bit Color Modes]].
 
 #### Conclusion
 
